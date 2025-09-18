@@ -12,17 +12,17 @@ class Category extends StatelessWidget {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
-          categoryCard(image: 'assets/images/set.png', title: 'Наборы'),
-          categoryCard(image: 'assets/images/forFace.png', title: 'Для лица'),
-          categoryCard(image: 'assets/images/forEye.png', title: 'Для глаз'),
-          categoryCard(image: 'assets/images/forBody.png', title: 'Для тела'),
-          categoryCard(image: 'assets/images/wash.png', title: 'Умывание'),
+          _categoryCard(image: 'assets/images/set.png', title: 'Наборы'),
+          _categoryCard(image: 'assets/images/forFace.png', title: 'Для лица'),
+          _categoryCard(image: 'assets/images/forEye.png', title: 'Для глаз'),
+          _categoryCard(image: 'assets/images/forBody.png', title: 'Для тела'),
+          _categoryCard(image: 'assets/images/wash.png', title: 'Умывание'),
         ],
       ),
     );
   }
 
-  Widget categoryCard({required String image, required String title}) {
+  Widget _categoryCard({required String image, required String title}) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 8),
       child: Column(

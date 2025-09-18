@@ -33,3 +33,24 @@ const TextStyle categoryTitleStyle = TextStyle(
   fontFamily: 'Inter-Medium',
   letterSpacing: 1.5,
 );
+
+const TextStyle productCardLineTitleStyle = TextStyle(
+  color: Colors.black,
+  fontSize: 12,
+  fontFamily: 'Raleway-Medium',
+  letterSpacing: 1,
+);
+
+const TextStyle productCardLineDescriptionStyle = TextStyle(
+  color: Colors.black,
+  fontSize: 18,
+  fontFamily: 'Raleway-SemiBold',
+  letterSpacing: 1,
+);
+
+const TextStyle productCardLinePriceStyle = TextStyle(
+  color: Colors.black,
+  fontSize: 18,
+  fontFamily: 'Raleway-SemiBold',
+  letterSpacing: 1,
+);

@@ -80,16 +80,16 @@ class PageCard extends StatelessWidget {
                     InkWell(
                       onTap: () {},
                       child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(3),
+                          border: Border.all(width: 1, color: Colors.white),
+                        ),
                         child: Padding(
                           padding: const EdgeInsets.all(10),
                           child: Text(
                             textButton,
                             style: productCardButtonStyle,
                           ),
-                        ),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(3),
-                          border: Border.all(width: 1, color: Colors.white),
                         ),
                       ),
                     ),
