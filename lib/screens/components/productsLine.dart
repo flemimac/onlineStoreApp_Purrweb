@@ -42,7 +42,6 @@ class ProductsLine extends StatelessWidget {
           height: 300,
           child: ListView(
             physics: const ClampingScrollPhysics(),
-
             scrollDirection: Axis.horizontal,
             children: [
               _productCard(

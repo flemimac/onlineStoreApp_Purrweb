@@ -54,3 +54,9 @@ const TextStyle productCardLinePriceStyle = TextStyle(
   fontFamily: 'Raleway-SemiBold',
   letterSpacing: 1,
 );
+
+const TextStyle surveyTitleStyle = TextStyle(
+  color: Colors.black,
+  fontSize: 12,
+  fontFamily: 'Raleway-SemiBold',
+);
