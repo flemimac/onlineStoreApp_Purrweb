@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../designs/styles.dart';
+import '../../models/products.dart';
 
-class ProductsLine extends StatelessWidget {
-  const ProductsLine({super.key, required this.title});
+class ProductsLineBlocks extends StatelessWidget {
+  const ProductsLineBlocks({
+    super.key,
+    required this.title,
+    required this.gradientColorFirst,
+    required this.gradientColorSecond,
+    required this.products,
+  });
 
   final String title;
+  final Color gradientColorFirst;
+  final Color gradientColorSecond;
+  final List<Product> products;
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +39,9 @@ class ProductsLine extends StatelessWidget {
               width: 118,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(1),
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFE4FEF9), Color(0xFF66F6DC)],
+                gradient: LinearGradient(
+                  // colors: [Color(0xFFE4FEF9), Color(0xFF66F6DC)],
+                  colors: [gradientColorFirst, gradientColorSecond],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
@@ -39,29 +50,22 @@ class ProductsLine extends StatelessWidget {
           ],
         ),
         SizedBox(
-          height: 300,
+          height: 310,
           child: ListView(
             physics: const ClampingScrollPhysics(),
             scrollDirection: Axis.horizontal,
             children: [
-              _productCard(
-                image: 'assets/images/serum2.png',
-                title: 'Сыворотка',
-                description: 'Unstress Total \nSerenity Serum',
-                price: '10 195',
-              ),
-              _productCard(
-                image: 'assets/images/tonic.png',
-                title: 'Тоник',
-                description: 'Unstress Revitalizing \nToner',
-                price: '3095',
-              ),
-              _productCard(
-                image: 'assets/images/tonic.png',
-                title: 'Тоник',
-                description: 'Unstress Revitalizing \nToner',
-                price: '3095',
-              ),
+              for (var product in products)
+                Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: _productCard(
+                    image: product.image,
+                    title: product.title,
+                    description: product.description,
+                    price: product.price,
+                    oldPrice: product.oldPrice,
+                  ),
+                ),
             ],
           ),
         ),
@@ -74,9 +78,10 @@ class ProductsLine extends StatelessWidget {
     required String title,
     required String description,
     required String price,
+    String oldPrice = '',
   }) {
-    return Container(
-      padding: EdgeInsets.only(right: 12),
+    return InkWell(
+      onTap: () {},
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -100,9 +105,17 @@ class ProductsLine extends StatelessWidget {
             children: [
               Text(title, style: productCardLineTitleStyle),
               SizedBox(height: 2),
-              Text(description, style: categoryTitleStyle),
+              Text(description, style: productCardLineDescriptionStyle),
               SizedBox(height: 8),
-              Text('$price ₽', style: categoryTitleStyle),
+              Row(
+                spacing: 8,
+                children: [
+                  Text('$price ₽', style: productCardLinePriceStyle),
+                  oldPrice.isNotEmpty
+                      ? Text('$oldPrice ₽', style: productCardLineOldPriceStyle)
+                      : const SizedBox.shrink(),
+                ],
+              ),
             ],
           ),
         ],

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../designs/styles.dart';
 
-class Category extends StatelessWidget {
-  const Category({super.key});
+class CategoryBlock extends StatelessWidget {
+  const CategoryBlock({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -12,11 +12,26 @@ class Category extends StatelessWidget {
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
-          _categoryCard(image: 'assets/images/set.png', title: 'Наборы'),
-          _categoryCard(image: 'assets/images/forFace.png', title: 'Для лица'),
-          _categoryCard(image: 'assets/images/forEye.png', title: 'Для глаз'),
-          _categoryCard(image: 'assets/images/forBody.png', title: 'Для тела'),
-          _categoryCard(image: 'assets/images/wash.png', title: 'Умывание'),
+          _categoryCard(
+            image: 'assets/images/categoryImages/set.png',
+            title: 'Наборы',
+          ),
+          _categoryCard(
+            image: 'assets/images/categoryImages/forFace.png',
+            title: 'Для лица',
+          ),
+          _categoryCard(
+            image: 'assets/images/categoryImages/forEye.png',
+            title: 'Для глаз',
+          ),
+          _categoryCard(
+            image: 'assets/images/categoryImages/forBody.png',
+            title: 'Для тела',
+          ),
+          _categoryCard(
+            image: 'assets/images/categoryImages/wash.png',
+            title: 'Умывание',
+          ),
         ],
       ),
     );

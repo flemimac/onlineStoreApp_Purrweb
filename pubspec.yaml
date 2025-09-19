@@ -10,6 +10,8 @@ dependencies:
   flutter:
     sdk: flutter
 
+  flutter_svg: ^2.2.1
+
   cupertino_icons: ^1.0.8
 
 dev_dependencies:
@@ -17,13 +19,21 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^5.0.0
+  
 
 flutter:
 
   uses-material-design: true
   assets:
     - assets/images/
+    - assets/images/categoryImages/
+    - assets/images/mainCarouselImages/
+    - assets/images/newImages/
+    - assets/images/saleImages/
+    - assets/images/hitsImages/
     - assets/images/surveyImages/
+    
+    - assets/svg/
 
   fonts:
     - family: VelaSans-Regular
@@ -46,3 +56,7 @@ flutter:
     - family: Inter-Medium
       fonts:
         - asset: assets/fonts/Inter-Medium.otf
+    
+    - family: Montserrat-SemiBold
+      fonts:
+        - asset: assets/fonts/Montserrat-SemiBold.ttf

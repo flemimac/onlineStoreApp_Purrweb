@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../designs/styles.dart';
 
-class Survey extends StatelessWidget {
-  const Survey({super.key});
+class SurveyBlock extends StatelessWidget {
+  const SurveyBlock({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -108,16 +108,19 @@ class Survey extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         spacing: 3,
         children: [
-          Container(
-            height: 75,
-            width: 80,
-            decoration: BoxDecoration(
-              color: Color(0xFFF4F4F4),
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(6),
-              child: Image.asset(image, fit: BoxFit.cover),
+          InkWell(
+            onTap: () {},
+            child: Container(
+              height: 75,
+              width: 80,
+              decoration: BoxDecoration(
+                color: Color(0xFFF4F4F4),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: Image.asset(image, fit: BoxFit.cover),
+              ),
             ),
           ),
           const SizedBox(height: 10),

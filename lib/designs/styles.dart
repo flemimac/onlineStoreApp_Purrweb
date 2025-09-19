@@ -43,20 +43,36 @@ const TextStyle productCardLineTitleStyle = TextStyle(
 
 const TextStyle productCardLineDescriptionStyle = TextStyle(
   color: Colors.black,
-  fontSize: 18,
+  fontSize: 14,
   fontFamily: 'Raleway-SemiBold',
   letterSpacing: 1,
 );
 
 const TextStyle productCardLinePriceStyle = TextStyle(
   color: Colors.black,
-  fontSize: 18,
-  fontFamily: 'Raleway-SemiBold',
+  fontSize: 16,
+  fontFamily: 'Montserrat-SemiBold',
   letterSpacing: 1,
+);
+
+const TextStyle productCardLineOldPriceStyle = TextStyle(
+  color: Color(0x33000000),
+  fontSize: 16,
+  fontFamily: 'Montserrat-SemiBold',
+  letterSpacing: 1,
+  decoration: TextDecoration.lineThrough,
+  decorationColor: Color(0x33000000),
+  decorationThickness: 2,
 );
 
 const TextStyle surveyTitleStyle = TextStyle(
   color: Colors.black,
   fontSize: 12,
   fontFamily: 'Raleway-SemiBold',
+);
+
+const TextStyle functionsBlockTitleStyle = TextStyle(
+  color: Colors.black,
+  fontFamily: 'Raleway-Medium',
+  fontSize: 14,
 );
