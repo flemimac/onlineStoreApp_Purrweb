@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../designs/styles.dart';
+import '../../../designs/styles.dart';
 
 class MainCarouselBlock extends StatelessWidget {
   const MainCarouselBlock({super.key});

@@ -2,9 +2,8 @@
 
 import 'package:flutter/material.dart';
 
-import '../data/product_data.dart';
+import '../../data/product_data.dart';
 
-import '../designs/svg.dart';
 import 'components/components.dart';
 
 class HomePageScreen extends StatefulWidget {
@@ -64,24 +63,6 @@ class _HomePageScreenState extends State<HomePageScreen> {
               ),
             ),
             SizedBox(height: 25),
-          ],
-        ),
-        bottomNavigationBar: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          selectedItemColor: Color(0xFF000000),
-          unselectedItemColor: Color(0xFF70757F),
-          items: <BottomNavigationBarItem>[
-            BottomNavigationBarItem(icon: houseIcon, label: 'Главная'),
-            BottomNavigationBarItem(
-              icon: magnifyingGlassIcon,
-              label: 'Каталог',
-            ),
-            BottomNavigationBarItem(
-              icon: shoppingCartSimpleIcon,
-              label: 'Корзина',
-            ),
-            BottomNavigationBarItem(icon: userIcon, label: 'Профиль'),
           ],
         ),
       ),

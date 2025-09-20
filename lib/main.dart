@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screens/homePage_screen.dart';
+import 'screens/mainScreen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Online Store',
       debugShowCheckedModeBanner: false,
-      home: const HomePageScreen(),
+      home: const MainScreen(),
     );
   }
 }

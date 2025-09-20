@@ -11,3 +11,5 @@ final SvgPicture shoppingCartSimpleIcon = SvgPicture.asset(
 );
 
 final SvgPicture userIcon = SvgPicture.asset('assets/svg/user.svg');
+
+final SvgPicture filterIcon = SvgPicture.asset('assets/svg/filter.svg');

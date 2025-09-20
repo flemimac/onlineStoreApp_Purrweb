@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../designs/styles.dart';
-import '../../models/products.dart';
+import '../../../designs/styles.dart';
+import '../../../models/products.dart';
 
 class ProductsLineBlocks extends StatelessWidget {
   const ProductsLineBlocks({
@@ -40,7 +40,6 @@ class ProductsLineBlocks extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(1),
                 gradient: LinearGradient(
-                  // colors: [Color(0xFFE4FEF9), Color(0xFF66F6DC)],
                   colors: [gradientColorFirst, gradientColorSecond],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
@@ -50,7 +49,7 @@ class ProductsLineBlocks extends StatelessWidget {
           ],
         ),
         SizedBox(
-          height: 310,
+          height: 300,
           child: ListView(
             physics: const ClampingScrollPhysics(),
             scrollDirection: Axis.horizontal,
@@ -84,7 +83,6 @@ class ProductsLineBlocks extends StatelessWidget {
       onTap: () {},
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
         spacing: 3,
         children: [
           Container(

@@ -76,3 +76,15 @@ const TextStyle functionsBlockTitleStyle = TextStyle(
   fontFamily: 'Raleway-Medium',
   fontSize: 14,
 );
+
+const TextStyle toolsTitleStyle = TextStyle(
+  fontSize: 24,
+  fontFamily: 'Raleway-SemiBold',
+  letterSpacing: 1,
+);
+
+const TextStyle toolsDescriptionStyle = TextStyle(
+  fontFamily: 'Montserrat-Medium',
+  fontSize: 16,
+  letterSpacing: 1,
+);

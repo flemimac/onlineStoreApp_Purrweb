@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../designs/styles.dart';
+import '../../../designs/styles.dart';
 
 class SurveyBlock extends StatelessWidget {
   const SurveyBlock({super.key});

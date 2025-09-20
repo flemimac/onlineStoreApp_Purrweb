@@ -31,14 +31,14 @@ class ProductsData {
       oldPrice: '10 195',
     ),
     Product(
-      image: 'assets/images/saleImages/serum.png',
+      image: 'assets/images/saleImages/cream.png',
       title: 'Крем',
       description: 'Unstress Revitalizing \nToner',
       price: '1 595',
       oldPrice: '3 195',
     ),
     Product(
-      image: 'assets/images/saleImages/serum.png',
+      image: 'assets/images/saleImages/cream.png',
       title: 'Крем',
       description: 'Unstress Revitalizing \nToner',
       price: '1 595',
