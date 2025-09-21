@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:onlinestore_purrweb/screens/filterScreen.dart';
 
 import '../designs/styles.dart';
 import '../designs/svg.dart';
@@ -37,7 +38,14 @@ class _ToolsScreenState extends State<ToolsScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('28 продуктов', style: toolsDescriptionStyle),
-                  InkWell(onTap: () {}, child: filterIcon),
+                  InkWell(
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (context) => FilterScreen()),
+                      );
+                    },
+                    child: filterIcon,
+                  ),
                 ],
               ),
               SizedBox(height: 16),

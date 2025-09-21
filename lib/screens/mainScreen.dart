@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+
 import 'catalogScreen/catalogPage_screen.dart';
 import 'homeScreen/homePage_screen.dart';
+
 import 'typeSkinScreen.dart';
 import 'toolsScreen.dart';
+
 import '../widgets/custom_bottom_navigation_bar.dart';
 
 class MainScreen extends StatefulWidget {

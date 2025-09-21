@@ -88,3 +88,22 @@ const TextStyle toolsDescriptionStyle = TextStyle(
   fontSize: 16,
   letterSpacing: 1,
 );
+
+const TextStyle filterTitleStyle = TextStyle(
+  fontFamily: 'Raleway-SemiBold',
+  fontSize: 16,
+  letterSpacing: 1,
+);
+
+const TextStyle filterDescriptionStyle = TextStyle(
+  fontFamily: 'Raleway-Medium',
+  fontSize: 16,
+  letterSpacing: 1,
+  color: Color(0x80000000),
+);
+
+const TextStyle headStyle = TextStyle(
+  fontFamily: 'Raleway-Bold',
+  fontSize: 20,
+  letterSpacing: 1,
+);

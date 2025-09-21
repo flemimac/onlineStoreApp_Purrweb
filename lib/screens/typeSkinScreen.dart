@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../designs/styles.dart';
+
 class TypeSkinScreen extends StatelessWidget {
   final VoidCallback onBackPressed;
   final VoidCallback onToolsPressed;
@@ -32,14 +34,7 @@ class TypeSkinScreen extends StatelessWidget {
                   ),
                   Align(
                     alignment: Alignment.center,
-                    child: Text(
-                      'По типу кожи',
-                      style: TextStyle(
-                        fontFamily: 'Raleway-Bold',
-                        fontSize: 20,
-                        letterSpacing: 1,
-                      ),
-                    ),
+                    child: Text('По типу кожи', style: headStyle),
                   ),
                 ],
               ),
