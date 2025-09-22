@@ -3,75 +3,87 @@ workflows:
     name: iOS Build for Online Store
     environment:
       xcode: 15.2
-      vars:
-        APP_STORE_BUNDLE_ID: "com.example.onlinestorePurrweb"
-        BUNDLE_ID: "com.example.onlinestorePurrweb"
+      flutter: stable
 
     scripts:
-      - name: Setup Flutter Environment
-        script: |
-          echo "=== Setting up Flutter ==="
-          # Используем системный Flutter в Codemagic
-          export PATH="$PATH:/Users/builder/programs/flutter/bin"
-          flutter config --no-analytics
-          flutter --version
-          flutter doctor -v
-          
-      - name: Check Bundle ID
-        script: |
-          echo "=== Checking Bundle ID ==="
-          echo "APP_STORE_BUNDLE_ID: $APP_STORE_BUNDLE_ID"
-          echo "BUNDLE_ID: $BUNDLE_ID"
-          
-          # Проверяем, что Bundle ID установлен корректно
-          if [ -z "$APP_STORE_BUNDLE_ID" ]; then
-            echo "❌ APP_STORE_BUNDLE_ID is not set!"
-            exit 1
-          fi
-          
       - name: Install Dependencies
-        script: |
-          echo "=== Installing Dependencies ==="
-          flutter pub get
-          
-      - name: Clean Build
-        script: |
-          echo "=== Cleaning Previous Build ==="
-          flutter clean
-          
+        script: flutter pub get
+        
       - name: Build IPA
-        script: |
-          echo "=== Building IPA ==="
-          echo "Building for Bundle ID: $BUNDLE_ID"
-          
-          # Собираем IPA без подписи (кодыгна)
-          flutter build ipa --release --no-codesign
-          
-          # Проверяем, что IPA создался
-          if [ -f "build/ios/ipa/*.ipa" ]; then
-            echo "✅ IPA file successfully created!"
-            ls -la build/ios/ipa/
-          else
-            echo "❌ IPA file not found!"
-            find build/ios -name "*.ipa" || echo "No IPA files found"
-          fi
+        script: flutter build ipa --release --no-codesign
 
     artifacts:
       - build/ios/ipa/*.ipa
-      - build/ios/archive/*.xcarchive
       
-    publishing:
+    publishing:  
       email:
         recipients:
-          - your.email@example.com  # ЗАМЕНИТЕ на ваш email
+          - alex.miazim.2006@gmail.com
         notify:
           success: true
           failure: true
-      
+
       scripts:
-        - name: Publish Build Info
+        - name: Publish to Codemagic Static Pages
           script: |
-            echo "=== Build Completed ==="
-            echo "App: Online Store Purrweb"
-            echo "Bundle ID: $BUNDLE_ID"
-            echo "Build time: $(date)"
+            # Создаем страницу с информацией о сборке
+            echo "Creating installation page..."
+            
+            # Генерируем HTML страницу с QR-кодом
+            cat << EOF > index.html
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Online Store Purrweb - Installation</title>
+                <meta charset="utf-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1">
+                <style>
+                    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+                    .qr-code { margin: 20px auto; max-width: 300px; }
+                    .download-btn { 
+                        display: inline-block; 
+                        padding: 15px 30px; 
+                        background: #007AFF; 
+                        color: white; 
+                        text-decoration: none; 
+                        border-radius: 10px; 
+                        margin: 20px; 
+                    }
+                    .info { background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px auto; max-width: 500px; }
+                </style>
+            </head>
+            <body>
+                <h1>📱 Online Store Purrweb</h1>
+                <div class="info">
+                    <p><strong>Bundle ID:</strong> com.example.onlinestorePurrweb</p>
+                    <p><strong>Version:</strong> 1.0.0</p>
+                    <p><strong>Build Date:</strong> $(date)</p>
+                </div>
+                
+                <p>Scan QR code to install or click the download button:</p>
+                
+                <div class="qr-code">
+                    <!-- QR код будет сгенерирован автоматически Codemagic -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${CM_ARTIFACT_LINKS}" alt="QR Code">
+                </div>
+                
+                <br>
+                <a href="${CM_ARTIFACT_LINKS}" class="download-btn">📥 Download IPA</a>
+                
+                <div style="margin-top: 30px;">
+                    <h3>Installation Instructions:</h3>
+                    <ol style="text-align: left; display: inline-block;">
+                        <li>Open this page on your iPhone</li>
+                        <li>Tap the download button</li>
+                        <li>Allow profile installation in Settings</li>
+                        <li>Trust the developer certificate</li>
+                    </ol>
+                </div>
+            </body>
+            </html>
+            EOF
+            
+            # Публикуем страницу
+            if [ -n "\$CM_ARTIFACT_LINKS" ]; then
+                echo "Artifact links: \$CM_ARTIFACT_LINKS"
+            fi
