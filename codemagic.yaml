@@ -1,32 +1,77 @@
 workflows:
   ios-workflow:
-    name: iOS Build
+    name: iOS Build for Online Store
     environment:
-      # groups:
-      #   # - app_store_credentials 
-
       xcode: 15.2
-      cocoapods: default
-      flutter: stable
+      vars:
+        APP_STORE_BUNDLE_ID: "com.example.onlinestorePurrweb"
+        BUNDLE_ID: "com.example.onlinestorePurrweb"
 
     scripts:
-      - name: Get Flutter dependencies
-        script: flutter pub get
-        
-      - name: Set up code signing
+      - name: Setup Flutter Environment
         script: |
-          # Укажите ваш настоящий Bundle ID здесь
-          APP_STORE_BUNDLE_ID="com.example.onlinestorePurrweb"
-          BUNDLE_ID="com.example.onlinestorePurrweb"
+          echo "=== Setting up Flutter ==="
+          # Используем системный Flutter в Codemagic
+          export PATH="$PATH:/Users/builder/programs/flutter/bin"
+          flutter config --no-analytics
+          flutter --version
+          flutter doctor -v
+          
+      - name: Check Bundle ID
+        script: |
+          echo "=== Checking Bundle ID ==="
+          echo "APP_STORE_BUNDLE_ID: $APP_STORE_BUNDLE_ID"
+          echo "BUNDLE_ID: $BUNDLE_ID"
+          
+          # Проверяем, что Bundle ID установлен корректно
+          if [ -z "$APP_STORE_BUNDLE_ID" ]; then
+            echo "❌ APP_STORE_BUNDLE_ID is not set!"
+            exit 1
+          fi
+          
+      - name: Install Dependencies
+        script: |
+          echo "=== Installing Dependencies ==="
+          flutter pub get
+          
+      - name: Clean Build
+        script: |
+          echo "=== Cleaning Previous Build ==="
+          flutter clean
           
       - name: Build IPA
         script: |
-          flutter build ipa --release --export-options-plist=ios/ExportOptions.plist
+          echo "=== Building IPA ==="
+          echo "Building for Bundle ID: $BUNDLE_ID"
+          
+          # Собираем IPA без подписи (кодыгна)
+          flutter build ipa --release --no-codesign
+          
+          # Проверяем, что IPA создался
+          if [ -f "build/ios/ipa/*.ipa" ]; then
+            echo "✅ IPA file successfully created!"
+            ls -la build/ios/ipa/
+          else
+            echo "❌ IPA file not found!"
+            find build/ios -name "*.ipa" || echo "No IPA files found"
+          fi
 
     artifacts:
       - build/ios/ipa/*.ipa
-
+      - build/ios/archive/*.xcarchive
+      
     publishing:
       email:
         recipients:
-          - your.email@example.com
+          - your.email@example.com  # ЗАМЕНИТЕ на ваш email
+        notify:
+          success: true
+          failure: true
+      
+      scripts:
+        - name: Publish Build Info
+          script: |
+            echo "=== Build Completed ==="
+            echo "App: Online Store Purrweb"
+            echo "Bundle ID: $BUNDLE_ID"
+            echo "Build time: $(date)"
