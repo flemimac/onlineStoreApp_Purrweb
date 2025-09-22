@@ -1,0 +1,32 @@
+workflows:
+  ios-workflow:
+    name: iOS Build
+    environment:
+      # groups:
+      #   # - app_store_credentials 
+
+      xcode: 15.2
+      cocoapods: default
+      flutter: stable
+
+    scripts:
+      - name: Get Flutter dependencies
+        script: flutter pub get
+        
+      - name: Set up code signing
+        script: |
+          # Укажите ваш настоящий Bundle ID здесь
+          APP_STORE_BUNDLE_ID="com.example.onlinestorePurrweb"
+          BUNDLE_ID="com.example.onlinestorePurrweb"
+          
+      - name: Build IPA
+        script: |
+          flutter build ipa --release --export-options-plist=ios/ExportOptions.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+
+    publishing:
+      email:
+        recipients:
+          - your.email@example.com
