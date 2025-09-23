@@ -1,200 +1,98 @@
 workflows:
   ios-workflow:
-    name: iOS Build with QR Install Page
+    name: iOS Build with IPA and QR
     environment:
       xcode: 15.2
       flutter: stable
-      vars:
-        APP_NAME: "Online Store Purrweb"
-        BUNDLE_ID: "com.example.onlinestorePurrweb"
 
     scripts:
-      - name: Install Dependencies
+      - name: Clean and Setup
         script: |
           flutter clean
           flutter pub get
           
-      - name: Build iOS IPA
+      - name: Build iOS with IPA Output
         script: |
-          echo "Building IPA for $APP_NAME ($BUNDLE_ID)"
-          flutter build ipa --release --no-codesign
+          echo "=== Building iOS App ==="
           
-      - name: Generate QR Installation Page
+          # Явно указываем output directory для IPA
+          flutter build ipa --release --no-codesign --export-options-plist=ios/ExportOptions.plist
+          
+          # Проверяем что создалось
+          echo "=== Checking build outputs ==="
+          find . -name "*.ipa" -o -name "*.app" | grep -v ".pub-cache" || echo "No IPAs found"
+          
+          # Если IPA не создался, создаем вручную
+          if [ ! -f "build/ios/ipa/Runner.ipa" ]; then
+            echo "=== Creating IPA manually ==="
+            mkdir -p Payload
+            cp -r build/ios/iphoneos/Runner.app Payload/
+            zip -r Runner.ipa Payload
+            mkdir -p build/ios/ipa
+            mv Runner.ipa build/ios/ipa/
+            rm -rf Payload
+          fi
+          
+          echo "=== Final check ==="
+          ls -la build/ios/ipa/ || echo "IPA directory not found"
+          find build/ios -name "*.ipa" || echo "No IPA files found"
+          
+      - name: Create Installation Page
         script: |
-          # Ждем завершения сборки
-          sleep 5
+          echo "=== Generating QR Installation Page ==="
           
-          # Создаем папку для установочной страницы
-          mkdir -p install_page
-          
-          # Генерируем HTML страницу с QR-кодом
-          cat > install_page/index.html << EOF
+          # Создаем простую HTML страницу
+          cat > installation.html << EOF
           <!DOCTYPE html>
-          <html lang="en">
+          <html>
           <head>
-              <meta charset="UTF-8">
+              <title>Install Online Store Purrweb</title>
               <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <title>Install $APP_NAME</title>
               <style>
-                  * { margin: 0; padding: 0; box-sizing: border-box; }
-                  body { 
-                      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-                      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                      min-height: 100vh;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      padding: 20px;
-                  }
-                  .container { 
-                      background: white; 
-                      border-radius: 20px; 
-                      padding: 40px; 
-                      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-                      max-width: 500px;
-                      width: 100%;
-                      text-align: center;
-                  }
-                  .logo { 
-                      font-size: 48px; 
-                      margin-bottom: 20px; 
-                  }
-                  h1 { 
-                      color: #333; 
-                      margin-bottom: 10px; 
-                      font-size: 28px;
-                  }
-                  .subtitle { 
-                      color: #666; 
-                      margin-bottom: 30px; 
-                      font-size: 16px;
-                  }
-                  .qr-container { 
-                      background: #f8f9fa; 
-                      padding: 20px; 
-                      border-radius: 15px; 
-                      margin: 25px 0; 
-                      display: inline-block;
-                  }
-                  .install-btn { 
-                      display: inline-block; 
-                      background: #007AFF; 
-                      color: white; 
-                      padding: 15px 30px; 
-                      border-radius: 12px; 
-                      text-decoration: none; 
-                      font-weight: 600;
-                      font-size: 18px;
-                      margin: 15px 0;
-                      transition: all 0.3s;
-                  }
-                  .install-btn:hover { 
-                      background: #0056CC; 
-                      transform: translateY(-2px);
-                  }
-                  .steps { 
-                      text-align: left; 
-                      background: #f8f9fa; 
-                      padding: 20px; 
-                      border-radius: 12px; 
-                      margin-top: 25px;
-                  }
-                  .steps ol { 
-                      margin-left: 20px; 
-                  }
-                  .steps li { 
-                      margin-bottom: 10px; 
-                      color: #555;
-                  }
-                  .build-info {
-                      background: #e3f2fd;
-                      padding: 15px;
-                      border-radius: 10px;
-                      margin-top: 20px;
-                      font-size: 14px;
-                      color: #1565C0;
-                  }
-                  .footer { 
-                      margin-top: 25px; 
-                      color: #999; 
-                      font-size: 12px;
-                  }
+                  body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+                  .qr { text-align: center; margin: 20px 0; }
+                  .button { display: inline-block; padding: 15px 25px; background: #007AFF; color: white; 
+                          text-decoration: none; border-radius: 10px; margin: 10px; }
+                  .info { background: #f5f5f5; padding: 15px; border-radius: 10px; margin: 20px 0; }
               </style>
           </head>
           <body>
-              <div class="container">
-                  <div class="logo">📱</div>
-                  <h1>$APP_NAME</h1>
-                  <p class="subtitle">Ready for installation</p>
-                  
-                  <div class="qr-container">
-                      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${CM_ARTIFACT_LINKS}&margin=10&format=png" 
-                           alt="Scan to install" 
-                           width="200" 
-                           height="200">
-                  </div>
-                  
-                  <p><strong>Scan QR code with your iPhone camera</strong></p>
-                  
-                  <a href="${CM_ARTIFACT_LINKS}" class="install-btn" id="downloadLink">
-                      📥 Install App Directly
-                  </a>
-                  
-                  <div class="steps">
-                      <h3>📋 Installation Guide:</h3>
-                      <ol>
-                          <li>Scan QR code above or tap "Install App Directly"</li>
-                          <li>Download the .ipa file on your iPhone</li>
-                          <li>Go to <strong>Settings → General → VPN & Device Management</strong></li>
-                          <li>Tap on "Developer App" and select "Trust"</li>
-                          <li>Return to home screen and open the app</li>
-                      </ol>
-                  </div>
-                  
-                  <div class="build-info">
-                      <strong>Build Information:</strong><br>
-                      App: $APP_NAME<br>
-                      Bundle ID: $BUNDLE_ID<br>
-                      Built: $(date +"%Y-%m-%d %H:%M")<br>
-                      Build ID: ${CM_BUILD_ID}
-                  </div>
-                  
-                  <div class="footer">
-                      This installation page was generated automatically by Codemagic
-                  </div>
+              <h1>📱 Online Store Purrweb</h1>
+              <div class="info">
+                  <p><strong>Bundle ID:</strong> com.example.onlinestorePurrweb</p>
+                  <p><strong>Build Date:</strong> $(date)</p>
               </div>
               
-              <script>
-                  // Автоматическое определение iOS и показ уведомления
-                  if (/iPad|iPhone|iPod/.test(navigator.userAgent)) {
-                      document.getElementById('downloadLink').style.display = 'inline-block';
-                      
-                      // Показать iOS-специфичные инструкции
-                      const steps = document.querySelector('.steps ol');
-                      steps.innerHTML = '<li>Tap "Install App Directly" above</li>' +
-                                       '<li>Allow profile download when prompted</li>' +
-                                       '<li>Go to <strong>Settings → General → VPN & Device Management</strong></li>' +
-                                       '<li>Tap on "Developer App" and select "Trust"</li>' +
-                                       '<li>Return to home screen and open the app</li>';
-                  }
-                  
-                  // Автоматический клик по ссылке на iOS устройствах
-                  if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !navigator.userAgent.match(/CriOS/)) {
-                      setTimeout(function() {
-                          document.getElementById('downloadLink').click();
-                      }, 1000);
-                  }
-              </script>
+              <div class="qr">
+                  <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${CM_ARTIFACT_LINKS}" 
+                       alt="Scan to install" width="300" height="300">
+                  <p><strong>Scan with iPhone camera</strong></p>
+              </div>
+              
+              <div style="text-align: center;">
+                  <a href="${CM_ARTIFACT_LINKS}" class="button">📥 Download IPA File</a>
+              </div>
+              
+              <div class="info">
+                  <h3>Installation Instructions:</h3>
+                  <ol>
+                      <li>Scan QR code or tap download button</li>
+                      <li>Open downloaded file on iPhone</li>
+                      <li>Go to Settings → General → VPN & Device Management</li>
+                      <li>Trust the developer certificate</li>
+                      <li>Open the app from home screen</li>
+                  </ol>
+              </div>
           </body>
           </html>
           EOF
           
-          echo "✅ Installation page generated successfully!"
-          echo "📱 Page will be available at: ${CM_ARTIFACT_LINKS}_index.html"
+          echo "✅ Installation page created"
 
     artifacts:
       - build/ios/ipa/*.ipa
-      - install_page/index.html
+      - installation.html
+      - build/ios/iphoneos/Runner.app
       
     publishing:
       email:
@@ -202,11 +100,3 @@ workflows:
           - alex.miazim.2006@gmail.com
         notify:
           success: true
-          failure: true
-      scripts:
-        - name: Publish Installation Page
-          script: |
-            echo "🔗 Installation Page URL:"
-            echo "https://codemagic.io/app/$CM_APP_ID/build/$CM_BUILD_ID#artifacts"
-            echo ""
-            echo "📲 Scan the QR code on the installation page or open it directly on your iPhone"
